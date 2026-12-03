@@ -115,6 +115,16 @@ This table will outline all the supported virtualization/cloud platforms by Cori
 
 Secure Boot is not yet fully supported on AWS, only on Windows instances, but Coriolis will not be enabling it until proper support is added. Coriolis does not yet support Secure Boot for Azure.
 
+```{note}
+Coriolis supports virtual TPM (vTPM) devices on the following platforms:
+KubeVirt (SUSE Virtualization/Harvester), Proxmox, libvirt (Linux servers),
+and oVirt (OLVM/RHV).
+
+OpenStack does not enable vTPM by default, but administrators can enable it
+on their own cloud. For a step-by-step example, please see the
+[Canonical OpenStack guide to configuring vTPM](https://canonical.com/openstack/docs/latest/how-to/misc/configuring-vtpm/).
+```
+
 ### Bootloader checks on the source VM
 
 As part of migrating Linux instances, Coriolis will run several steps that touch the boot configuration and kernels of the migrated guest OS (on the target disks, source VM configuration is untouched).
