@@ -32,6 +32,10 @@ Migrations to AWS operate in the same way Replicas do, and thus entail the same 
   4. detach the EBS volumes created at step 1 from the OSMorphing worker created at step 2 and delete the temporary worker VM 
   5. create and boot the migrated VM on the destination cloud with the specifications of the original VM on the source cloud (which have been noted during the particular replica execution we are deploying), creating and attaching any necessary network interfaces and EBS volumes.
 
+### Required IAM permissions
+
+The IAM permissions required when AWS is a source or a destination, including the extra destination actions, are listed in **[Required IAM permissions](amazon-web-services-aws-coriolis-plugin.md#required-iam-permissions)** on the AWS Coriolis plugin page.
+
 ### Configuration Options
 
 Below is a listing of the configuration section needed when migrating from AWS:

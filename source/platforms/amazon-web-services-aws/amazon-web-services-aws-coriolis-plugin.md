@@ -41,6 +41,78 @@ Each parameter represents:
   * **access_key_id (string)** - the ID of the access key to connect with
   * **secret_access_key  (string)** - the secret access key to connect with
 
+### Required IAM permissions
+
+The IAM user or role whose access keys are given to Coriolis needs the following policy when AWS is used as a source or as a destination.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CoriolisAwsExportRead",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSnapshots",
+        "ec2:DescribeImages",
+        "ec2:DescribeInstanceTypes",
+        "ec2:DescribeRegions",
+        "ec2:DescribeKeyPairs",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CoriolisAwsExportWrite",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSnapshot",
+        "ec2:DeleteSnapshot",
+        "ec2:CreateVolume",
+        "ec2:AttachVolume",
+        "ec2:DetachVolume",
+        "ec2:DeleteVolume",
+        "ec2:StopInstances",
+        "ec2:RunInstances",
+        "ec2:TerminateInstances",
+        "ec2:CreateKeyPair",
+        "ec2:DeleteKeyPair",
+        "ec2:CreateTags",
+        "ec2:CreateVpc",
+        "ec2:DeleteVpc",
+        "ec2:CreateSubnet",
+        "ec2:DeleteSubnet",
+        "ec2:CreateInternetGateway",
+        "ec2:AttachInternetGateway",
+        "ec2:DetachInternetGateway",
+        "ec2:DeleteInternetGateway",
+        "ec2:CreateRouteTable",
+        "ec2:CreateRoute",
+        "ec2:AssociateRouteTable",
+        "ec2:DisassociateRouteTable",
+        "ec2:DeleteRouteTable",
+        "ec2:CreateSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:DeleteSecurityGroup"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+:::{note}
+When AWS is the destination, these actions are also required:
+
+`ec2:StartInstances` starts the migrated instance.
+
+`ec2:DescribeAvailabilityZones` lists availability zones.
+:::
+
 ### AWS as a source cloud
 
 For more information on using AWS as a **source cloud** for Replica/Migration, please check the **[AWS as a source cloud](../amazon-web-services-aws/aws-as-a-source-cloud.md)** page.
