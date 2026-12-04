@@ -28,6 +28,10 @@ Considering there are no publicly-available APIs for fetching the contents of di
 
 During step 5, the changed blocks are transferred and written to disks on the destination platform via the destination cloud plugin.
 
+### Required IAM permissions
+
+The IAM permissions required when AWS is a source or a destination are listed in **[Required IAM permissions](amazon-web-services-aws-coriolis-plugin.md#required-iam-permissions)** on the AWS Coriolis plugin page.
+
 ### Configuration Options
 
 Below is a listing of the configuration section needed when migrating from AWS:
