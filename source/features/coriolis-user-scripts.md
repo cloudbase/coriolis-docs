@@ -100,10 +100,10 @@ This lists the third-party drivers on the migrated OS. It doesn’t change anyth
 An after mount script can also add a script for Cloudbase-Init to run at first boot:
 
 ```powershell
-$custom_script = @"
+$custom_script = @'
 script_line1
 script_line2
-"@
+'@
 
 $custom_script | Out-File $args[0]Cloudbase-Init\LocalScripts\99-custom-script.ps1
 ```
@@ -119,7 +119,7 @@ $file = "$env:PUBLIC\Desktop\coriolis_user_script_test.txt"
 "This script ran at $(Get-Date)" | Out-File -FilePath $file -Encoding ascii
 ```
 
-This has the same result as the after mount example above, with less to write, so you only need one of the two.
+This runs through Cloudbase-Init LocalScripts too, like the after mount example above, but Coriolis writes the file for you, so you only need one of the two approaches.
 
 ## Step-by-Step Run Using User Scripts
 
